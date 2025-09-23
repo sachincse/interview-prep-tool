@@ -1,44 +1,92 @@
-import { extendTheme } from '@chakra-ui/react';
+import { createTheme } from '@mui/material/styles';
 
-// Example custom theme for a professional and modern look
-const theme = extendTheme({
-  colors: {
-    brand: {
-      50: '#E6FFFA',
-      100: '#B2F5EA',
-      200: '#81E6D9',
-      300: '#4FD1C5',
-      400: '#38B2AC',
-      500: '#319795', // Primary color
-      600: '#2C7A7B',
-      700: '#285E61',
-      800: '#234E52',
-      900: '#1D4044',
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#1976d2',
+      light: '#42a5f5',
+      dark: '#1565c0',
     },
-    accent: {
-      500: '#FF8C00', // A vibrant accent color (e.g., orange)
+    secondary: {
+      main: '#9c27b0',
+      light: '#ba68c8',
+      dark: '#7b1fa2',
+    },
+    success: {
+      main: '#2e7d32',
+      light: '#4caf50',
+      dark: '#1b5e20',
+    },
+    background: {
+      default: '#f5f5f5',
+      paper: '#ffffff',
     },
   },
-  fonts: {
-    heading: `'Inter', sans-serif`,
-    body: `'Inter', sans-serif`,
+  typography: {
+    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    h1: {
+      fontSize: '2.5rem',
+      fontWeight: 600,
+    },
+    h2: {
+      fontSize: '2rem',
+      fontWeight: 600,
+    },
+    h3: {
+      fontSize: '1.75rem',
+      fontWeight: 600,
+    },
+    h4: {
+      fontSize: '1.5rem',
+      fontWeight: 500,
+    },
+    h5: {
+      fontSize: '1.25rem',
+      fontWeight: 500,
+    },
+    h6: {
+      fontSize: '1rem',
+      fontWeight: 500,
+    },
+    button: {
+      textTransform: 'none',
+      fontWeight: 500,
+    },
+  },
+  shape: {
+    borderRadius: 8,
   },
   components: {
-    Button: {
-      baseStyle: {
-        fontWeight: 'bold',
-      },
-      variants: {
-        solid: (props) => ({
-          bg: props.colorScheme === 'brand' ? 'brand.500' : 'gray.600',
-          color: 'white',
-          _hover: {
-            bg: props.colorScheme === 'brand' ? 'brand.600' : 'gray.700',
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          padding: '8px 16px',
+        },
+        contained: {
+          boxShadow: 'none',
+          '&:hover': {
+            boxShadow: '0px 2px 4px rgba(0,0,0,0.2)',
           },
-        }),
+        },
       },
     },
-    // Add more component customizations here
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          boxShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+          '&:hover': {
+            boxShadow: '0px 4px 8px rgba(0,0,0,0.15)',
+          },
+        },
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          boxShadow: '0px 1px 3px rgba(0,0,0,0.1)',
+        },
+      },
+    },
   },
 });
 

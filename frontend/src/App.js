@@ -1,24 +1,49 @@
 import React from 'react';
-import { Box, Text, Heading, VStack, Button, Link } from '@chakra-ui/react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import theme from './theme';
+import Layout from './components/Layout/Layout';
+import Dashboard from './pages/Dashboard/Dashboard';
+import Companies from './pages/Companies/Companies';
+import Jobs from './pages/Jobs/Jobs';
+import Notes from './pages/Notes/Notes';
+import Profile from './pages/Profile/Profile';
+import Login from './pages/Auth/Login';
+import Register from './pages/Auth/Register';
 
 function App() {
   return (
-    <Box textAlign="center" fontSize="xl" p={4}>
-      <VStack minH="100vh" spacing={8} alignItems="center" justifyContent="center">
-        <Heading as="h1" size="2xl" color="brand.500">
-          Welcome to Interview Prep Tool
-        </Heading>
-        <Text>
-          Your ultimate companion for interview preparation and performance analysis.
-        </Text>
-        <Button colorScheme="brand" size="lg">
-          Get Started
-        </Button>
-        <Link href="http://localhost:5000/api" isExternal color="brand.500">
-          Check Backend API Status
-        </Link>
-      </VStack>
-    </Box>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <Routes>
+                      <Route path="/dashboard" element={<Dashboard />} />
+                      <Route path="/companies" element={<Companies />} />
+                      <Route path="/jobs" element={<Jobs />} />
+                      <Route path="/notes" element={<Notes />} />
+                      <Route path="/profile" element={<Profile />} />
+                      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                    </Routes>
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
